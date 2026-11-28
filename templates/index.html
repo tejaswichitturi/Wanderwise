@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderWise | Travel Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>✈ WanderWise</h2>
+            <p>Explore the world</p>
+            <nav>
+                <a href="/">Dashboard</a>
+                <a href="#trips">My Trips</a>
+                <a href="#itinerary">Itinerary</a>
+                <a href="#budget">Budget Tracker</a>
+                <a href="#assistant">AI Assistant</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header>
+                <div>
+                    <h1>Plan your next adventure 🌍</h1>
+                    <p>Every journey starts with a plan.</p>
+                </div>
+                <button onclick="openTripModal()">+ Create New Trip</button>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <span>Total Trips</span>
+                    <h2 id="tripCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Budget</span>
+                    <h2 id="totalBudget">₹0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Actual Expenses</span>
+                    <h2 id="totalActual">₹0</h2>
+                </div>
+            </section>
+
+            <section id="trips">
+                <h2>My Adventures</h2>
+                <div id="tripList" class="trip-grid"></div>
+            </section>
+
+            <section id="budget" class="panel">
+                <h2>Budget Overview</h2>
+                <p id="budgetText">No trips added yet</p>
+                <div class="progress">
+                    <div id="budgetProgress"></div>
+                </div>
+            </section>
+
+            <section id="itinerary" class="panel">
+                <h2>Recent Activities</h2>
+                <div id="activityList">Select a trip to see activities.</div>
+            </section>
+
+            <section id="assistant" class="panel">
+                <h2>AI Travel Assistant ✨</h2>
+                <input id="question" placeholder="Ask about your next trip...">
+                <button onclick="askAssistant()">Ask</button>
+                <p id="answer">Your travel assistant is ready!</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
